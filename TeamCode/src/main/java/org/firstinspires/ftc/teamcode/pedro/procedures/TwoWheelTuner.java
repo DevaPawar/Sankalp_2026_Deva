@@ -2,13 +2,14 @@ package org.firstinspires.ftc.teamcode.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.Encoder;
-import com.pedropathing.revhub.localizers.RevHubIMU;
 import com.pedropathing.revhub.localizers.TwoWheelConfig;
 import com.pedropathing.revhub.localizers.TwoWheelLocalizer;
 import com.pedropathing.tuning.autotune.Inputs;
 import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.TuningOpMode;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+
+import org.firstinspires.ftc.teamcode.pedro.imu.ImuSetup;
 
 import java.util.List;
 
@@ -20,10 +21,13 @@ public class TwoWheelTuner extends Procedure {
 
     @Override
     public void run() throws InterruptedException {
-        Inputs setup = inputs("Setup", "Set encoder, IMU, and Control Hub orientation");
-        Inputs.Field<String> forwardPodName = setup.s("Forward Encoder Motor Name").withDefault("lf");
-        Inputs.Field<String> strafePodName = setup.s("Strafe Encoder Motor Name").withDefault("rr");
-        Inputs.Field<String> imuName = setup.s("IMU HardwareMap Name").withDefault("imu");
+        Inputs setup = inputs("Setup", "Set encoders and IMU. Orientation is only used for the Control Hub IMU.");
+        Inputs.Field<String> forwardPodName = setup.s("Forward Encoder Motor Name").withDefault("fl");
+        Inputs.Field<String> strafePodName = setup.s("Strafe Encoder Motor Name").withDefault("br");
+        Inputs.Field<ImuSetup.Type> imuType =
+                setup.e("IMU Type", ImuSetup.Type.class).withDefault(ImuSetup.Type.NAVX);
+        Inputs.Field<String> imuName = setup.s("IMU HardwareMap Name").withDefault("navx");
+        Inputs.Field<Boolean> navxReversed = setup.b("Reverse navX Heading").withDefault(false);
         Inputs.Field<RevHubOrientationOnRobot.LogoFacingDirection> logoDirection =
                 setup.e("Logo Facing Direction", RevHubOrientationOnRobot.LogoFacingDirection.class)
                         .withDefault(RevHubOrientationOnRobot.LogoFacingDirection.UP);
@@ -40,8 +44,7 @@ public class TwoWheelTuner extends Procedure {
                 forwardPodName.get(),
                 strafePodName.get(),
                 imuName.get(),
-                logoDirection.get(),
-                usbDirection.get()
+                new ImuSetup(imuType.get(), navxReversed.get(), logoDirection.get(), usbDirection.get())
         );
 
         Double forwardTicksPerInchResult = runOpMode(new TwoWheelForwardResolution(values, distance.get()));
@@ -80,8 +83,7 @@ public class TwoWheelTuner extends Procedure {
         result("xPodName", values.forwardPodName);
         result("yPodName", values.strafePodName);
         result("imuName", values.imuName);
-        result("logoDirection", values.logoDirection);
-        result("usbDirection", values.usbDirection);
+        result("imu", values.imu.toString());
         result("forwardTicksPerInch", forwardTicksPerInch);
         result("strafeTicksPerInch", strafeTicksPerInch);
         result("forwardTicksToInches", forwardTicksToInches);
@@ -106,10 +108,7 @@ public class TwoWheelTuner extends Procedure {
                         "    c.yPodDirection.set(" +
                         (strafePodReversed ? "Encoder.REVERSE" : "Encoder.FORWARD") +
                         ");\n" +
-                        "    c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(\n" +
-                        "            RevHubOrientationOnRobot.LogoFacingDirection." + values.logoDirection.name() + ",\n" +
-                        "            RevHubOrientationOnRobot.UsbFacingDirection." + values.usbDirection.name() + "\n" +
-                        "    )));\n" +
+                        "    c.imu.set(" + values.imu.code() + ");\n" +
                         "});"
         );
     }
@@ -133,7 +132,7 @@ public class TwoWheelTuner extends Procedure {
             c.strafeTicksToInches.set(strafeTicksToInches);
             c.xPodDirection.set(xPodDirection);
             c.yPodDirection.set(yPodDirection);
-            c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(values.logoDirection, values.usbDirection)));
+            c.imu.set(values.imu.create());
         });
     }
 }
@@ -143,21 +142,18 @@ class TwoWheelSetup {
     String forwardPodName;
     String strafePodName;
     String imuName;
-    RevHubOrientationOnRobot.LogoFacingDirection logoDirection;
-    RevHubOrientationOnRobot.UsbFacingDirection usbDirection;
+    ImuSetup imu;
 
     TwoWheelSetup(
             String forwardPodName,
             String strafePodName,
             String imuName,
-            RevHubOrientationOnRobot.LogoFacingDirection logoDirection,
-            RevHubOrientationOnRobot.UsbFacingDirection usbDirection
+            ImuSetup imu
     ) {
         this.forwardPodName = forwardPodName;
         this.strafePodName = strafePodName;
         this.imuName = imuName;
-        this.logoDirection = logoDirection;
-        this.usbDirection = usbDirection;
+        this.imu = imu;
     }
 }
 
