@@ -63,11 +63,11 @@ public class SimpleBlueCloseAuto extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose startPose = poseFactory.of(53.38, 9.1984, -90);
-    private final Pose start = poseFactory.of(53.38, 9.1985, -90);
-    private final Pose start_2 = poseFactory.of(53.3829, 9.1986, -90);
-    private final Pose gardenIntake = poseFactory.of(16.5391, 0.7117, 180);
-    private final Pose flowerIntakeStart = poseFactory.of(16.5391, 0.7117, 180);
+    private final Pose startPose = poseFactory.of(53.38, 9.1984, 90);
+    private final Pose start = poseFactory.of(53.38, 9.1985, 90);
+    private final Pose start_2 = poseFactory.of(53.3829, 9.1986, 90);
+    private final Pose gardenIntake = poseFactory.of(11.5391, 9.1986, 180);
+    private final Pose flowerIntakeStart = poseFactory.of(11.5391, 9.1986, 180);
     private final Pose flowerIntake = poseFactory.of(44.7887, 115.5159, 90);
     private final Pose flowerIntakeControl1 = poseFactory.of(25.4284, 73.3184, 0);
     private final Pose park = poseFactory.of(9.5204, 110.9017, 90);

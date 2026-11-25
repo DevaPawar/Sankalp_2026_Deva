@@ -124,7 +124,7 @@ public class SimpleSettings {
     public static int MAX_POLLEN = 4;                  // at this count intake + feeder stop, flap closes
 
     // ==================== AUTONOMOUS ====================
-    public static double AUTO_TURRET_POS = 0.070;          // turret when shooting the preload
+    public static double AUTO_TURRET_POS = 0.90;          // turret when shooting the preload
     public static double AUTO_TURRET_FLOWER_POS = 0.170;   // turret when shooting at the flower position
     public static double AUTO_SPINUP_TIMEOUT_S = 3;    // shoot anyway if the flywheel isn't at speed by then
     public static double AUTO_SHOT_TIMEOUT_S = 3.0;      // a shot never lasts longer than this
@@ -132,8 +132,8 @@ public class SimpleSettings {
     public static double AUTO_SETTLE_TIMEOUT_S = 1.0;    // wait at most this long for the robot to stop at a path end
 
     // Red Close Auto
-    public static double FLAP_OPEN_WAIT_S = 0.15;        // wait after opening the flap before feeding
-    public static double GARDEN_INTAKE_EXTRA_S = 5;    // keep intaking this long after the garden path
+    public static double FLAP_OPEN_WAIT_S = 0.2;        // wait after opening the flap before feeding
+    public static double GARDEN_INTAKE_EXTRA_S = 2;    // keep intaking this long after the garden path
     public static double SERVO2_DOWN_WAIT_S = 0.3;       // wait after servo2 goes down before intaking
     public static double FLOWER_INTAKE_MAX_S = 2.5;      // flower intake runs until full, or at most this long
 }

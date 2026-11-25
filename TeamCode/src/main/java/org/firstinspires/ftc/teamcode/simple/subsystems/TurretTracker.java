@@ -30,7 +30,7 @@ public class TurretTracker {
 
     private final Servo turret1, turret2;
 
-    public boolean tracking = true;          // false = turret forward
+    public boolean tracking = false;          // false = turret forward
 
     // odometry velocity, field frame (in/s, rad/s)
     public double vx = 0, vy = 0, omega = 0;

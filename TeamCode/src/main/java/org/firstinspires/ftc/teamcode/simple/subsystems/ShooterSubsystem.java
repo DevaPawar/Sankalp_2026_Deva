@@ -222,7 +222,7 @@ public class ShooterSubsystem {
 
         // read the speeds
         v1 = robot.getShooter1Velocity();
-        v2 = robot.getShooter2Velocity();
+        v2 = -robot.getShooter2Velocity();
         velocity = (v1 + v2) / 2;
 
         // battery voltage is a slow read, so only every 100 ms

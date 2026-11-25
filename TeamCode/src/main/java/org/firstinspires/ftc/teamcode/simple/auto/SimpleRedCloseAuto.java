@@ -63,14 +63,14 @@ public class SimpleRedCloseAuto extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose startPose = poseFactory.of(53.38, 9.1984, -90);
-    private final Pose start = poseFactory.of(53.38, 9.1985, -90);
-    private final Pose start_2 = poseFactory.of(53.3829, 9.1986, -90);
-    private final Pose gardenIntake = poseFactory.of(16.5391, 0.7117, 180);
-    private final Pose flowerIntakeStart = poseFactory.of(16.5391, 0.7117, 180);
-    private final Pose flowerIntake = poseFactory.of(44.7887, 115.5159, 90);
+    private final Pose startPose = poseFactory.of(53.38, 9.1984, 90);
+    private final Pose start = poseFactory.of(53.38, 9.1985, 90);
+    private final Pose start_2 = poseFactory.of(53.3829, 9.1986, 90);
+    private final Pose gardenIntake = poseFactory.of(18.5391, 12.1986, 180);
+    private final Pose flowerIntakeStart = poseFactory.of(18.5391, 12.1986, 180);
+    private final Pose flowerIntake = poseFactory.of(45.7887, 129.5159, 90);
     private final Pose flowerIntakeControl1 = poseFactory.of(25.4284, 73.3184, 0);
-    private final Pose park = poseFactory.of(9.5204, 110.9017, 90);
+    private final Pose park = poseFactory.of(9.5204, 112.9017, 90);
 
     public Path startPath() {
         return Paths.line(start, start_2).constant(start_2);
@@ -97,7 +97,8 @@ public class SimpleRedCloseAuto extends LinearOpMode {
                 // ---------- 1. drive a little + shoot the PRELOAD ----------
                 a.step("path 1"),
                 a.path(startPath(),
-                        a.spinUp()),                          // DURING: flywheel spins up
+                        a.spinUp(),
+                        a.waitForSpeed()),                          // DURING: flywheel spins up
                 shootPollen("preload", AUTO_TURRET_POS),      // AFTER: shoot
 
                 // ---------- 2. garden intake ----------
