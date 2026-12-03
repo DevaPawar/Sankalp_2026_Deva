@@ -82,8 +82,8 @@ public class SimpleSettings {
     public static double ADJUST_MAX_POS = 1.0;
 
     // ==================== FLAP + SERVO2 ====================
-    public static double flapOpen = 0.1;
-    public static double flapClose = 0.7767;
+    public static double flapOpen =0.5;// 0.1;
+    public static double flapClose = 0.84;//0.7767;
     public static double servo2Open = 0.72;
     public static double servo2Close = 0.0;
 

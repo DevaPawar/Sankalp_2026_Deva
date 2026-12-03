@@ -54,14 +54,14 @@ public class Constants {
     //TODO Drivetrain (same names and directions as the old FinalHardware)
     public static MecanumConfig drivetrainConfig = new MecanumConfig(
             c -> {
+
                 c.frontLeftName.set("fl");
                 c.frontRightName.set("fr");
                 c.backLeftName.set("bl");
                 c.backRightName.set("br");
-
                 c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
+                c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.backRightDirection.set(DcMotorSimple.Direction.REVERSE);
 
                 c.manualBrakeMode.set(true);
@@ -75,10 +75,10 @@ public class Constants {
         c.xPodName.set("br");
         c.yPodName.set("fr");
         c.imuName.set("navx");
-        c.xPodOffset.set(0.9189408513048847);
-        c.yPodOffset.set(-0.5650023368060171);
-        c.forwardTicksToInches.set(7.266097973807163E-4);
-        c.strafeTicksToInches.set(7.348061601771524E-4);
+        c.xPodOffset.set(-2.0695945076);   // Pod Offset Validation 2026-12-01: avg of 6 trials (runs 3+4, sd 0.09), X sign fixed, ruler ~1.5 in, was 0.9189408513048847
+        c.yPodOffset.set(-6.0112709567);   // Pod Offset Validation 2026-12-01: converged (corr +0.04), ruler -6 behind, was -0.5650023368060171
+        c.forwardTicksToInches.set(7.2192359155E-4);   // Ticks Per Inch Validation 2026-12-01: avg of 5 x 48 in, spread 0.18 % (was 7.266097973807163E-4)
+        c.strafeTicksToInches.set(7.2716873243E-4);    // Ticks Per Inch Validation 2026-12-01: avg of 5 x 48 in, spread 0.17 % (was 7.348061601771524E-4)
         c.xPodDirection.set(Encoder.REVERSE);
         c.yPodDirection.set(Encoder.FORWARD);
         c.imu.set(new NavxIMU());

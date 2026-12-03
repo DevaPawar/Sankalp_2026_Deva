@@ -47,6 +47,8 @@ public class SensorThread {
     // which rules are on (set by the OpMode before start())
     public boolean useRampFull = true;
     public boolean countPollen = false;
+    // TeleOp 5 option (the default keeps TeleOp 3 / 4 + the autos exactly as before)
+    public boolean useLimitSwitches = true;            // false = limit switches not read, no NECTAR / mode logic
 
     // live sensor values, for telemetry (volatile = the main loop sees changes right away)
     public volatile boolean b1Broken = false, b2Broken = false, b3Broken = false;
@@ -112,7 +114,11 @@ public class SensorThread {
             readSensors();
             if (useRampFull) checkRampFull();
             if (countPollen) updatePollenCount();
-            checkLimitSwitches();
+            if (useLimitSwitches) {
+                checkLimitSwitches();
+            } else {
+                shooter.modeChangeComing = false;   // no switches = never wait for a mode change
+            }
             shooter.doWaitingPollenMove();
             countHz();
 
@@ -131,8 +137,13 @@ public class SensorThread {
         b1Broken = robot.isB1Broken();
         b2Broken = robot.isB2Broken();
         b3Broken = robot.isB3Broken();
-        limit1Pressed = robot.isLimit1Pressed();
-        limit2Pressed = robot.isLimit2Pressed();
+        if (useLimitSwitches) {
+            limit1Pressed = robot.isLimit1Pressed();
+            limit2Pressed = robot.isLimit2Pressed();
+        } else {
+            limit1Pressed = false;
+            limit2Pressed = false;
+        }
     }
 
     // ==================== RAMP FULL ====================
